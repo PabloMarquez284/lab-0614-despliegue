@@ -1,4 +1,4 @@
-# Despliegue Seguro en Capas con Docker Compose, Proxy Inverso HTTPS y Servidor de Aplicaciones (lab-0614-despliegue)
+# Despliegue Seguro en Capas con Docker Compose, Proxy Inverso HTTPS y Servidor de Aplicaciones
 
 En el **entorno profesional actual**, la puesta en producción de microservicios requiere arquitecturas desacopladas, seguras y altamente reproducibles. En esta actividad, he actuado como **técnico de despliegue (DevOps / SysAdmin Junior)** encargado de **implementar la infraestructura de producción** para un microservicio de diagnóstico empresarial denominado **app.daw.local**. Para ello, he tenido que realizar un despliegue automatizado de una infraestructura web multicapa basada en contenedores Docker, compuesta por un **proxy inverso Nginx con terminación TLS** y un servidor de aplicaciones **Node.js/Express** aislado en una red interna.
 
@@ -72,7 +72,7 @@ docker compose ps
 ![Prueba 1 - Estado de los contenedores](docs/img/prueba1.png)
 
 ### Prueba 2: Redirección forzada HTTP -> HTTPS
-Comprobación de que toda petición HTTP al puerto `80` recibe una respuesta `301 Moved Permanently` apuntando a `https://app.daw.local`.
+Comprobación de que toda petición HTTP al puerto `80` recibe una respuesta `301 Moved Permanently` apuntando a `https://app.daw.local`. (En la captura aparece previamente el comando `nginx -s reload` utilizado para recargar en caliente la configuración de Nginx y aplicar el certificado TLS sin detener el contenedor)
 
 ```bash
 curl -I --resolve app.daw.local:80:127.0.0.1 http://app.daw.local/api/health
