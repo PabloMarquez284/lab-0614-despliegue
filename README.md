@@ -69,7 +69,7 @@ Verificación de que `daw0614_app` alcanza el estado `healthy` y `daw0614_proxy`
 ```bash
 docker compose ps
 ```
-
+![Prueba 1 - Estado de los contenedores](docs/img/prueba1.png)
 
 ### Prueba 2: Redirección forzada HTTP -> HTTPS
 Comprobación de que toda petición HTTP al puerto `80` recibe una respuesta `301 Moved Permanently` apuntando a `https://app.daw.local`.
@@ -78,6 +78,7 @@ Comprobación de que toda petición HTTP al puerto `80` recibe una respuesta `30
 curl -I --resolve app.daw.local:80:127.0.0.1 http://app.daw.local/api/health
 ```
 
+![Prueba 2 - Redirección forzada HTTP a HTTPS](docs/img/prueba2.png)
 
 ### Prueba 3: Handshake TLS, certificado y cabeceras de seguridad
 Validación de la negociación TLS (`TLSv1.2`/`TLSv1.3`), el sujeto del certificado (`CN=app.daw.local`), la ocultación de versión de Nginx (`server: nginx`) y las cabeceras de endurecimiento (`HSTS`, `nosniff`, `DENY`).
@@ -86,6 +87,7 @@ Validación de la negociación TLS (`TLSv1.2`/`TLSv1.3`), el sujeto del certific
 curl -kIv --resolve app.daw.local:443:127.0.0.1 https://app.daw.local/api/health
 ```
 
+![Prueba 3 - Handshake TLS, certificado y cabeceras de seguridad](docs/img/prueba3.png)
 
 ### Prueba 4: Cooperación Proxy -> App (propagación de cabeceras)
 Verificación de que el backend Express reconoce el protocolo original (`https`) y la dirección del cliente mediante `X-Forwarded-Proto` y `X-Forwarded-For`.
@@ -94,6 +96,7 @@ Verificación de que el backend Express reconoce el protocolo original (`https`)
 curl -ks --resolve app.daw.local:443:127.0.0.1 https://app.daw.local/api/info
 ```
 
+![Prueba 4 - Cooperación Proxy y App](docs/img/prueba4.png)
 
 ### Prueba 5: Aislamiento de red y usuario sin privilegios
 Comprobación de que el puerto `3000` del backend es inaccesible desde el host (`Connection refused`) y de que el proceso Node.js se ejecuta bajo el usuario `node`.
@@ -103,6 +106,7 @@ curl -I http://127.0.0.1:3000/api/health
 docker exec daw0614_app whoami
 ```
 
+![Prueba 5 - Aislamiento de red y usuario sin privilegios](docs/img/prueba5.png)
 
 ### Prueba 6: Registros estructurados en JSON
 Inspección del fichero de acceso generado por Nginx comprobando el formato JSON estricto con métricas de rendimiento y *upstream*.
@@ -110,3 +114,5 @@ Inspección del fichero de acceso generado por Nginx comprobando el formato JSON
 ```bash
 tail -n 5 logs/nginx/app_access.json.log
 ```
+
+![Prueba 6 - Registros estructurados en JSON](docs/img/prueba6.png)
